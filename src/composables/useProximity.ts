@@ -27,7 +27,9 @@ export function useProximity(cls: string): ProximityReturnType {
       const t = Math.max(0, 1 - dist / PROXIMITY_RANGE)
 
       el.style.scale = String(1 + t * (MAX_SCALE - 1))
-      el.style.filter = t > 0 ? `brightness(${1 + t * 0.06})` : ''
+      el.style.filter = t > 0
+        ? `brightness(${1 + t * 0.06})`
+        : ''
     })
   }
 

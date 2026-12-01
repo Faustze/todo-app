@@ -52,7 +52,9 @@ const statusClass = computed(() => {
     'in-progress': 'task-view__value--in-progress',
     'cancel': 'task-view__value--cancel',
   }
-  return props.task ? map[props.task.status] || '' : ''
+  return props.task
+    ? map[props.task.status] || ''
+    : ''
 })
 
 const priorityClass = computed(() => {
@@ -61,7 +63,9 @@ const priorityClass = computed(() => {
     middle: 'task-view__value--middle',
     low: 'task-view__value--low',
   }
-  return props.task ? map[props.task.priority] || '' : ''
+  return props.task
+    ? map[props.task.priority] || ''
+    : ''
 })
 </script>
 

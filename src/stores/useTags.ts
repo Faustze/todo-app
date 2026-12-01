@@ -86,4 +86,6 @@ export const useTags = defineStore('tags', () => {
     update,
     remove,
   }
-}, { persist: { key: 'tags-store' } })
+}, {
+  persist: { key: 'tags-store' },
+})
