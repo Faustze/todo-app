@@ -75,7 +75,9 @@ const sortOptions = [
 ]
 
 const sortDirIcon = computed(() =>
-  sortDir.value === 'asc' ? PhSortAscending : PhSortDescending,
+  sortDir.value === 'asc'
+    ? PhSortAscending
+    : PhSortDescending,
 )
 
 const activeLabel = computed(() =>

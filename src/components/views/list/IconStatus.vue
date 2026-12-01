@@ -52,7 +52,9 @@ watch(() => props.status, (newStatus) => {
 
 function toggleStatus() {
   // Instantly toggle local status — animation is visible immediately
-  localStatus.value = localStatus.value === 'in-progress' ? 'done' : 'in-progress'
+  localStatus.value = localStatus.value === 'in-progress'
+    ? 'done'
+    : 'in-progress'
   popping.value = true
   setTimeout(() => {
     popping.value = false

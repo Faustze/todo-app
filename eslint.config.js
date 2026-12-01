@@ -38,8 +38,11 @@ export default antfu({
     'vue/custom-event-name-casing': 'off',
     'no-console': 'off',
     'vue/no-template-shadow': 'off',
-    'vue/block-order': ['warn', {
-      order: ['template', 'script', 'style'],
-    }],
+    'vue/block-order': [
+      'warn',
+      {
+        order: ['template', 'script', 'style'],
+      },
+    ],
   },
 })

@@ -55,6 +55,8 @@ function toggle(by: SortBy) {
 }
 
 function dirIcon(d: SortDir) {
-  return d === 'asc' ? PhSortAscending : PhSortDescending
+  return d === 'asc'
+    ? PhSortAscending
+    : PhSortDescending
 }
 </script>

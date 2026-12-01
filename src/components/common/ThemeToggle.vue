@@ -46,7 +46,9 @@ function animateCircle(root: HTMLElement, x: number, y: number, radius: number, 
 
   const isDark = nextTheme === 'dark'
   const targetPseudo = isDark ? '::view-transition-new(root)' : '::view-transition-old(root)'
-  const clipPathValue = isDark ? clipPath : [...clipPath].reverse()
+  const clipPathValue = isDark
+    ? clipPath
+    : [...clipPath].reverse()
 
   return root.animate(
     { clipPath: clipPathValue },
