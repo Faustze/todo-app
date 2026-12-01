@@ -42,7 +42,9 @@ const PRIORITY_ORDER: Record<TaskPriority, number> = { low: 1, middle: 2, high: 
 
 export function sortTasks(tasks: Task[], by: SortBy, dir: SortDir): Task[] {
   const sorted = [...tasks]
-  const sign = dir === 'asc' ? 1 : -1
+  const sign = dir === 'asc'
+    ? 1
+    : -1
   if (by === 'date') {
     sorted.sort((a, b) => sign * (new Date(a.createdAtUtc).getTime() - new Date(b.createdAtUtc).getTime()))
   }

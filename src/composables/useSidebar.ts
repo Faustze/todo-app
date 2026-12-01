@@ -39,5 +39,11 @@ export function useSidebar(): UseSidebarReturn {
     isOpen!.value = true
   }
 
-  return { isOpen, isMobile, toggle, close, open }
+  return {
+    isOpen,
+    isMobile,
+    toggle,
+    close,
+    open,
+  }
 }

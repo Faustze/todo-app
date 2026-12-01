@@ -53,7 +53,9 @@ const colorStyle = computed(() => {
   const onColor = onMap[color]
   return {
     '--btn-color': `var(--v0-${color})`,
-    '--btn-on-color': onColor ? `var(--v0-${onColor})` : `var(--v0-on-surface)`,
+    '--btn-on-color': onColor
+      ? `var(--v0-${onColor})`
+      : `var(--v0-on-surface)`,
     '--btn-hover-color': `color-mix(in srgb, var(--v0-${color}) 70%, var(--v0-text))`,
   }
 })

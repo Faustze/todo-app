@@ -2,7 +2,9 @@ import { defineConfig, presetWind4 } from 'unocss'
 import { lightColors, radius, spacing } from './src/tokens'
 
 export default defineConfig({
-  presets: [presetWind4()],
+  presets: [
+    presetWind4(),
+  ],
 
   theme: {
     colors: Object.fromEntries(

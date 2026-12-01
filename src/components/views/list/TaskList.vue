@@ -102,12 +102,17 @@ watch(() => props.tasks, (next) => {
   // their grace-period timeout below actually drops them from the array
   const kept = visibleEntries.value.map((entry) => {
     const updated = next.find(t => t.id === entry.task.id)
-    return updated ? { ...entry, task: updated } : entry
+    return updated
+      ? { ...entry, task: updated }
+      : entry
   })
   const added = next
     .filter(t => !prevIds.has(t.id))
     .map(task => ({ task, epoch }))
-  visibleEntries.value = [...kept, ...added].sort((a, b) => {
+  visibleEntries.value = [
+    ...kept,
+    ...added,
+  ].sort((a, b) => {
     const ai = next.findIndex(t => t.id === a.task.id)
     const bi = next.findIndex(t => t.id === b.task.id)
     if (ai === -1)
@@ -123,7 +128,9 @@ watch(() => props.tasks, (next) => {
     if (nextIds.has(prevEntry))
       continue
     const id = prevEntry
-    const delay = immediateRemovalIds.has(id) ? 0 : 550
+    const delay = immediateRemovalIds.has(id)
+      ? 0
+      : 550
     immediateRemovalIds.delete(id)
     setTimeout(() => {
       visibleEntries.value = visibleEntries.value.filter(e => e.task.id !== id)

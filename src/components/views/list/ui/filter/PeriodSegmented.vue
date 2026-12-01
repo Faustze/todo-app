@@ -29,7 +29,9 @@ const options: { id: NonNullable<DatePreset>, label: string }[] = [
 ]
 
 function toggle(id: DatePreset) {
-  setDatePreset(datePreset.value === id ? null : id)
+  setDatePreset(datePreset.value === id
+    ? null
+    : id)
 }
 </script>
 

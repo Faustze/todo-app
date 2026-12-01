@@ -111,12 +111,33 @@ const range = ref<{ from: Date | null, to: Date | null }>({ from: null, to: null
 const currentMonth = ref(today.getMonth())
 const currentYear = ref(today.getFullYear())
 
-const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const WEEKDAYS = [
+  'Mon',
+  'Tue',
+  'Wed',
+  'Thu',
+  'Fri',
+  'Sat',
+  'Sun',
+]
 
 const weekdays = WEEKDAYS
 
 const monthLabel = computed(() => {
-  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  const months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ]
   return `${months[currentMonth.value]} ${currentYear.value}`
 })
 
@@ -142,10 +163,18 @@ const calendarCells = computed(() => {
   // Monday as base: Mon=0 ... Sun=6
   const startDow = (firstOfMonth.getDay() + 6) % 7
 
-  const from = range.value.from ? stripTime(range.value.from) : null
-  const to = range.value.to ? stripTime(range.value.to) : null
-  const rangeStart = from && to && from > to ? to : from
-  const rangeEnd = from && to && from > to ? from : to
+  const from = range.value.from
+    ? stripTime(range.value.from)
+    : null
+  const to = range.value.to
+    ? stripTime(range.value.to)
+    : null
+  const rangeStart = from && to && from > to
+    ? to
+    : from
+  const rangeEnd = from && to && from > to
+    ? from
+    : to
 
   const cells: DateCell[] = []
 
@@ -224,8 +253,12 @@ function onDayClick(cell: DateCell): void {
     return
 
   const clicked = stripTime(cell.date)
-  const from = range.value.from ? stripTime(range.value.from) : null
-  const to = range.value.to ? stripTime(range.value.to) : null
+  const from = range.value.from
+    ? stripTime(range.value.from)
+    : null
+  const to = range.value.to
+    ? stripTime(range.value.to)
+    : null
 
   if (!from || (from && to)) {
     // Start a new range

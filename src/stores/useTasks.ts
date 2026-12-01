@@ -23,7 +23,9 @@ export const useTasks = defineStore('tasks', () => {
   const tasksWithTag = computed(() => {
     return tasks.value.map(task => ({
       ...task,
-      tag: task.tagId ? tagsStore.tags.find(t => t.id === task.tagId) : undefined,
+      tag: task.tagId
+        ? tagsStore.tags.find(t => t.id === task.tagId)
+        : undefined,
     })) as TaskWithTag[]
   })
 
@@ -38,7 +40,9 @@ export const useTasks = defineStore('tasks', () => {
   })
   const totalCount = computed(() => tasks.value.length)
   const doneCount = computed(() => countTasksByStatus(tasks.value, 'done'))
-  const donePercent = computed(() => totalCount.value ? doneCount.value / totalCount.value : 0)
+  const donePercent = computed(() => totalCount.value
+    ? doneCount.value / totalCount.value
+    : 0)
   const statusCounts = computed(() => ({
     'all': totalCount.value,
     'in-progress': countTasksByStatus(tasks.value, 'in-progress'),
@@ -62,7 +66,9 @@ export const useTasks = defineStore('tasks', () => {
       return undefined
     return {
       ...task,
-      tag: task.tagId ? tagsStore.tags.find(t => t.id === task.tagId) : undefined,
+      tag: task.tagId
+        ? tagsStore.tags.find(t => t.id === task.tagId)
+        : undefined,
     } as Task
   }
 
@@ -131,7 +137,9 @@ export const useTasks = defineStore('tasks', () => {
   }
 
   function toggleSortDir(): void {
-    sortDir.value = sortDir.value === 'asc' ? 'desc' : 'asc'
+    sortDir.value = sortDir.value === 'asc'
+      ? 'desc'
+      : 'asc'
   }
 
   watch(tasks, val => save(val), { deep: true })
@@ -163,14 +171,16 @@ export const useTasks = defineStore('tasks', () => {
     setSortBy,
     toggleSortDir,
   }
-}, { persist: {
-  key: 'todo-app-tasks-store',
-  // restore Date from ISO strings after hydration from localStorage
-  afterHydrate(ctx) {
-    ctx.store.tasks = ctx.store.tasks.map((t: Task) => ({
-      ...t,
-      createdAtUtc: new Date(t.createdAtUtc),
-      updatedAtUtc: new Date(t.updatedAtUtc),
-    }))
+}, {
+  persist: {
+    key: 'todo-app-tasks-store',
+    // restore Date from ISO strings after hydration from localStorage
+    afterHydrate(ctx) {
+      ctx.store.tasks = ctx.store.tasks.map((t: Task) => ({
+        ...t,
+        createdAtUtc: new Date(t.createdAtUtc),
+        updatedAtUtc: new Date(t.updatedAtUtc),
+      }))
+    },
   },
-} })
+})

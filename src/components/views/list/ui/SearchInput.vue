@@ -38,7 +38,9 @@ defineProps<{
 
 const query = defineModel<string>('query', { default: '' })
 
-const shortcutLabel = /Mac/i.test(navigator.platform ?? navigator.userAgent) ? '⌘K' : 'Ctrl K'
+const shortcutLabel = /Mac/i.test(navigator.platform ?? navigator.userAgent)
+  ? '⌘K'
+  : 'Ctrl K'
 
 function minLengthRule(v: unknown): string | true {
   return typeof v === 'string' && v.length > 0 && v.length < 2
