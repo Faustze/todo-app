@@ -3,7 +3,7 @@
 > Last updated: 2026-06-06
 > This file is read by OWL at the start of each new session to restore context.
 
-## Status: Tags are ready. Next: Kanban View, API
+## Status: MAINTENANCE — portfolio demo; ITSAD is the owner’s primary product. No feature, redesign, or architecture work is planned. Keep security alerts and security updates enabled, preserve CI and GitHub Pages, and limit maintenance to compatible security fixes and operational breakages.
 
 ## Tech Stack
 

@@ -1,5 +1,7 @@
 # todo-app
 
+> **MAINTENANCE** — демонстрационный проект портфолио. Основной продукт владельца — ITSAD. Новые функции и редизайн не планируются; сопровождение ограничено безопасностью и сохранением работоспособности CI и GitHub Pages.
+
 A client-side Todo application built with Vue 3 + TypeScript, UI on Vuetify0 (headless), full CRUD, form validation, notifications, and localStorage persistence.
 
 ## Getting Started

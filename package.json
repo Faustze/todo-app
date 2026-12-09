@@ -21,7 +21,7 @@
     "@vuetify/v0": "^1.0.1",
     "pinia": "^4.0.2",
     "pinia-plugin-persistedstate": "^4.7.1",
-    "vue": "^3.5.40",
+    "vue": "3.5.42",
     "vue-router": "^5.2.0"
   },
   "devDependencies": {
@@ -34,7 +34,7 @@
     "eslint": "^10.9.0",
     "typescript": "~6.0.2",
     "unocss": "^66.8.1",
-    "vite": "^8.2.2",
+    "vite": "8.2.4",
     "vue-tsc": "^3.3.11"
   }
 }
